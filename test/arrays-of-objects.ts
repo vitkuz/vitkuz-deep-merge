@@ -7,7 +7,12 @@ const run = async () => {
     console.log('\n--- Scenario 1: Concat Strategy ---');
     const adapterConcat = createAdapter({ arrayMergeStrategy: 'concat' });
     const target1 = { list: [{ id: 1, name: 'one' }] };
-    const source1 = { list: [{ id: 1, updated: true }, { id: 2, name: 'two' }] };
+    const source1 = {
+        list: [
+            { id: 1, updated: true },
+            { id: 2, name: 'two' },
+        ],
+    };
 
     const result1 = adapterConcat.deepMerge(target1, source1);
     console.log('Result (Concat):', JSON.stringify(result1, null, 2));
@@ -16,8 +21,8 @@ const run = async () => {
         list: [
             { id: 1, name: 'one' },
             { id: 1, updated: true },
-            { id: 2, name: 'two' }
-        ]
+            { id: 2, name: 'two' },
+        ],
     };
 
     if (JSON.stringify(result1) === JSON.stringify(expected1)) {

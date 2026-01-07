@@ -5,7 +5,9 @@ export interface Logger {
     error: (message: string, context?: Record<string, any>) => void;
 }
 
-export type ArrayMergeStrategy = 'overwrite' | 'concat' | 'unique';
+import { ArrayMergeStrat } from './consts';
+
+export type ArrayMergeStrategy = ArrayMergeStrat | 'overwrite' | 'concat' | 'unique';
 
 export interface DeepMergeConfig {
     arrayMergeStrategy?: ArrayMergeStrategy;

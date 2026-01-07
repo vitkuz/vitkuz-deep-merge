@@ -21,37 +21,10 @@ npm install @vitkuz/deep-merge
 ### Basic Usage
 
 ```typescript
-import { createAdapter } from '@vitkuz/deep-merge';
+import { createAdapter, ArrayMergeStrat } from '@vitkuz/deep-merge';
 
-// 1. Initialize the adapter (default strategy: 'overwrite')
+// 1. Initialize the adapter (default strategy: ArrayMergeStrat.OVERWRITE)
 const adapter = createAdapter();
-
-const target = {
-    user: {
-        name: 'Alice',
-        settings: { theme: 'light' }
-    }
-};
-
-const source = {
-    user: {
-        age: 30,
-        settings: { theme: 'dark' }
-    }
-};
-
-const result = adapter.deepMerge(target, source);
-
-console.log(result);
-/*
-{
-    user: {
-        name: 'Alice',
-        age: 30,
-        settings: { theme: 'dark' }
-    }
-}
-*/
 ```
 
 ### Array Merge Strategies
@@ -63,7 +36,9 @@ You can configure how arrays are merged by passing a config object to `createAda
 The source array completely replaces the target array.
 
 ```typescript
-const adapter = createAdapter({ arrayMergeStrategy: 'overwrite' });
+import { createAdapter, ArrayMergeStrat } from '@vitkuz/deep-merge';
+
+const adapter = createAdapter({ arrayMergeStrategy: ArrayMergeStrat.OVERWRITE });
 
 const target = { tags: ['a', 'b'] };
 const source = { tags: ['c'] };
@@ -77,7 +52,7 @@ const result = adapter.deepMerge(target, source);
 Appends the source array to the target array.
 
 ```typescript
-const adapter = createAdapter({ arrayMergeStrategy: 'concat' });
+const adapter = createAdapter({ arrayMergeStrategy: ArrayMergeStrat.CONCAT });
 
 const target = { tags: ['a', 'b'] };
 const source = { tags: ['b', 'c'] };
@@ -91,7 +66,7 @@ const result = adapter.deepMerge(target, source);
 Concatenates arrays and removes duplicate primitive values (uses `Set`).
 
 ```typescript
-const adapter = createAdapter({ arrayMergeStrategy: 'unique' });
+const adapter = createAdapter({ arrayMergeStrategy: ArrayMergeStrat.UNIQUE });
 
 const target = { tags: ['a', 'b'] };
 const source = { tags: ['b', 'c'] };
@@ -106,7 +81,10 @@ const result = adapter.deepMerge(target, source);
 
 Creates a new adapter instance.
 
--   `config.arrayMergeStrategy`: `'overwrite' | 'concat' | 'unique'` (Default: `'overwrite'`)
+-   `config.arrayMergeStrategy`: `ArrayMergeStrat` (Default: `ArrayMergeStrat.OVERWRITE`)
+    -   `ArrayMergeStrat.OVERWRITE` ('overwrite')
+    -   `ArrayMergeStrat.CONCAT` ('concat')
+    -   `ArrayMergeStrat.UNIQUE` ('unique')
 
 ### `adapter.deepMerge(target, source)`
 
