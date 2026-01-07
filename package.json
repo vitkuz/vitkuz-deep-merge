@@ -1,6 +1,6 @@
 {
     "name": "@vitkuz/deep-merge",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "A deep merge utility package",
     "main": "./dist/index.js",
     "module": "./dist/index.mjs",
